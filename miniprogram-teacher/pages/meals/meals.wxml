@@ -1,0 +1,159 @@
+<view class="container container--with-fab">
+  <view class="card filter-card">
+    <view class="filter-row">
+      <class-switcher
+        classes="{{classes}}"
+        value="{{selectedClassId}}"
+        bind:classchange="onClassChange"
+      />
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-pill date-pill">{{date}}<text class="caret"> ▾</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-text">加载中…</view>
+
+  <block wx:elif="{{error}}">
+    <empty-state title="加载失败" description="{{error}}" actionText="重新加载" bind:action="retry" />
+  </block>
+
+  <block wx:elif="{{!selectedClassId}}">
+    <empty-state
+      title="暂未分配班级"
+      description="请联系园务管理员为教师账号分配负责班级。"
+    />
+  </block>
+
+  <block wx:else>
+    <view class="summary-row">
+      <view class="summary-text">
+        已登记 <text class="strong">{{summary.recorded}}</text> / {{summary.total}} 人
+      </view>
+      <view class="text-link" bindtap="editMenu">编辑菜单 ›</view>
+    </view>
+
+    <view class="card menu-summary">
+      <view class="card-head">
+        <view class="card-title">今日菜单</view>
+      </view>
+      <view class="menu-line" wx:for="{{mealSummary}}" wx:key="type">
+        <view class="menu-line-label">{{item.label}}</view>
+        <view class="menu-line-text {{item.content ? '' : 'muted'}}">
+          {{item.content || (item.photoCount ? "仅照片" : "暂未发布")}}
+          <text wx:if="{{item.photoCount}}" class="muted small"> · {{item.photoCount}} 张照片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card student-card" wx:for="{{students}}" wx:for-index="studentIndex" wx:key="id">
+      <view class="student-head">
+        <view class="student-main">
+          <view class="student-name">{{item.name}}</view>
+          <view class="student-sub">
+            {{item.studentNo}}
+            <text wx:if="{{item.recordedByName}}"> · 已由 {{item.recordedByName}} 登记</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="meal-line" wx:for="{{item.mealRows}}" wx:for-item="meal" wx:for-index="mealIndex" wx:key="key">
+        <view class="meal-line-label">{{meal.label}}</view>
+        <view class="chips chips--small">
+          <view
+            class="chip {{meal.value === choice.value ? 'chip--active' : ''}}"
+            wx:for="{{intakeChoices}}"
+            wx:for-item="choice"
+            wx:key="value"
+            data-student="{{studentIndex}}"
+            data-meal="{{mealIndex}}"
+            data-value="{{choice.value}}"
+            bindtap="onIntakeTap"
+          >{{choice.label}}</view>
+        </view>
+      </view>
+
+      <view class="field-row">
+        <view class="mini-field">
+          <view class="mini-label">喝水（杯）</view>
+          <input
+            type="number"
+            class="mini-input"
+            value="{{item.draftWater}}"
+            data-index="{{studentIndex}}"
+            data-field="draftWater"
+            bindinput="onFieldInput"
+            placeholder="0"
+          />
+        </view>
+        <view class="mini-field">
+          <view class="mini-label">如厕（次）</view>
+          <input
+            type="number"
+            class="mini-input"
+            value="{{item.draftToilet}}"
+            data-index="{{studentIndex}}"
+            data-field="draftToilet"
+            bindinput="onFieldInput"
+            placeholder="0"
+          />
+        </view>
+      </view>
+
+      <view class="meal-line">
+        <view class="meal-line-label">午睡</view>
+        <view class="chips chips--small">
+          <view
+            class="chip {{item.draftNap === choice.value ? 'chip--active' : ''}}"
+            wx:for="{{napChoices}}"
+            wx:for-item="choice"
+            wx:key="value"
+            data-student="{{studentIndex}}"
+            data-value="{{choice.value}}"
+            bindtap="onNapTap"
+          >{{choice.label}}</view>
+        </view>
+      </view>
+      <input
+        class="note-input"
+        value="{{item.draftNapNote}}"
+        data-index="{{studentIndex}}"
+        data-field="draftNapNote"
+        bindinput="onFieldInput"
+        placeholder="午睡备注（可选）"
+      />
+
+      <view class="meal-line">
+        <view class="meal-line-label">情绪</view>
+        <view class="chips chips--small">
+          <view
+            class="chip {{item.draftMood === choice.value ? 'chip--active' : ''}}"
+            wx:for="{{moodChoices}}"
+            wx:for-item="choice"
+            wx:key="value"
+            data-student="{{studentIndex}}"
+            data-value="{{choice.value}}"
+            bindtap="onMoodTap"
+          >{{choice.label}}</view>
+        </view>
+      </view>
+      <input
+        class="note-input"
+        value="{{item.draftNote}}"
+        data-index="{{studentIndex}}"
+        data-field="draftNote"
+        bindinput="onFieldInput"
+        placeholder="生活备注（可选）"
+      />
+    </view>
+
+    <button
+      class="btn btn-primary btn-block save-btn"
+      loading="{{saving}}"
+      disabled="{{saving || !dirty}}"
+      bindtap="onSave"
+    >{{dirty ? "保存生活记录" : "生活记录已是最新"}}</button>
+
+    <view class="footer-hint">保存后会覆盖该班级当天已登记的生活记录</view>
+  </block>
+</view>

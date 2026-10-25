@@ -30,6 +30,11 @@
       <view class="menu-label">成长日记</view>
       <view class="menu-arrow">›</view>
     </view>
+    <view class="menu-row" bindtap="openMeals">
+      <view class="menu-icon">▣</view>
+      <view class="menu-label">一日三餐与生活记录</view>
+      <view class="menu-arrow">›</view>
+    </view>
     <view class="menu-row" bindtap="openSchedule">
       <view class="menu-icon">▦</view>
       <view class="menu-label">班级课程表</view>

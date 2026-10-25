@@ -9,6 +9,8 @@
     "pages/student-detail/student-detail",
     "pages/diary-list/diary-list",
     "pages/diary-edit/diary-edit",
+    "pages/meals/meals",
+    "pages/meal-menu/meal-menu",
     "pages/schedule/schedule",
     "pages/fees/fees"
   ],

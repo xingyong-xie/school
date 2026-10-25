@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="card filter-card">
+    <view class="filter-row">
+      <view class="picker-pill picker-pill--static">{{className || "班级菜单"}}</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-pill date-pill">{{date}}<text class="caret"> ▾</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-text">加载中…</view>
+
+  <block wx:elif="{{error}}">
+    <empty-state title="加载失败" description="{{error}}" actionText="重新加载" bind:action="retry" />
+  </block>
+
+  <block wx:else>
+    <view
+      class="card meal-edit-card"
+      wx:for="{{meals}}"
+      wx:for-index="mealIndex"
+      wx:key="type"
+    >
+      <view class="card-head">
+        <view class="card-title">{{item.label}}</view>
+        <view class="muted small">最多 {{maxPhotos}} 张照片</view>
+      </view>
+
+      <textarea
+        class="textarea meal-textarea"
+        value="{{item.content}}"
+        maxlength="500"
+        data-index="{{mealIndex}}"
+        bindinput="onContentInput"
+        placeholder="填写{{item.label}}内容，如：米饭、番茄炒蛋、时令水果"
+      />
+
+      <view class="photo-grid">
+        <view
+          class="photo-cell"
+          wx:for="{{item.photos}}"
+          wx:for-item="photo"
+          wx:for-index="photoIndex"
+          wx:key="id"
+        >
+          <image
+            src="{{photo.url}}"
+            mode="aspectFill"
+            lazy-load
+            data-meal="{{mealIndex}}"
+            data-photo="{{photoIndex}}"
+            bindtap="previewExisting"
+          />
+          <view
+            class="photo-remove"
+            data-meal="{{mealIndex}}"
+            data-photo="{{photo.id}}"
+            catchtap="onRemoveExisting"
+          >×</view>
+        </view>
+
+        <view
+          class="photo-cell"
+          wx:for="{{item.localPhotos}}"
+          wx:for-item="photo"
+          wx:key="key"
+        >
+          <image
+            src="{{photo.tempFilePath}}"
+            mode="aspectFill"
+            data-meal="{{mealIndex}}"
+            data-photo="{{photo.key}}"
+            bindtap="previewLocal"
+          />
+          <view
+            class="photo-remove"
+            data-meal="{{mealIndex}}"
+            data-photo="{{photo.key}}"
+            catchtap="onRemoveLocal"
+          >×</view>
+        </view>
+
+        <view
+          wx:if="{{item.totalPhotos < maxPhotos}}"
+          class="photo-add"
+          data-index="{{mealIndex}}"
+          bindtap="onAddPhoto"
+        >＋</view>
+      </view>
+
+      <view class="form-actions">
+        <button
+          class="btn btn-primary btn-sm"
+          loading="{{item.saving}}"
+          data-index="{{mealIndex}}"
+          bindtap="onSave"
+        >保存{{item.label}}</button>
+      </view>
+    </view>
+
+    <view class="footer-hint">保存文字后会自动上传本次选择的照片</view>
+  </block>
+</view>

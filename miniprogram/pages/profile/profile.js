@@ -33,6 +33,10 @@ Page({
     wx.navigateTo({ url: "/pages/schedule/schedule" });
   },
 
+  openCare() {
+    wx.navigateTo({ url: "/pages/care/care" });
+  },
+
   openFees() {
     wx.navigateTo({ url: "/pages/fees/fees" });
   },

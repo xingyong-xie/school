@@ -51,6 +51,10 @@
         <view class="quick-icon">✿</view>
         <view class="quick-text">成长日记</view>
       </view>
+      <view class="quick-item" bindtap="openCare">
+        <view class="quick-icon">▣</view>
+        <view class="quick-text">一日三餐</view>
+      </view>
     </view>
 
     <section-card title="孩子档案">

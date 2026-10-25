@@ -66,6 +66,10 @@ Page({
     });
   },
 
+  goMeals() {
+    wx.navigateTo({ url: "/pages/meals/meals" });
+  },
+
   goSchedule() {
     wx.navigateTo({ url: "/pages/schedule/schedule" });
   },

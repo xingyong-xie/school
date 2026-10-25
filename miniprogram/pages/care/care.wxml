@@ -1,0 +1,119 @@
+<view class="container">
+  <view class="card filter-card">
+    <view class="filter-row">
+      <picker
+        wx:if="{{children.length > 1}}"
+        mode="selector"
+        range="{{childNames}}"
+        value="{{childIndex}}"
+        bindchange="onChildChange"
+      >
+        <view class="picker-pill">{{childNames[childIndex]}}<text class="caret"> ▾</text></view>
+      </picker>
+      <view wx:else class="picker-pill picker-pill--static">{{childNames[childIndex] || "我的孩子"}}</view>
+
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-pill date-pill">{{date}}<text class="caret"> ▾</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-text">加载中…</view>
+
+  <block wx:elif="{{error}}">
+    <empty-state title="加载失败" description="{{error}}" actionText="重新加载" bind:action="retry" />
+  </block>
+
+  <block wx:elif="{{!children.length}}">
+    <empty-state
+      title="尚未关联孩子档案"
+      description="请联系园务管理员绑定家长账号后再查看一日三餐。"
+    />
+  </block>
+
+  <block wx:else>
+    <view class="stats-grid">
+      <stat-tile class="stat-half" label="菜单" value="{{stats.menuText}}" hint="{{date}}" />
+      <stat-tile class="stat-half" label="喝水" value="{{stats.waterText}}" tone="blue" />
+      <stat-tile class="stat-half" label="午睡" value="{{stats.napText}}" tone="amber" />
+      <stat-tile class="stat-half" label="情绪" value="{{stats.moodText}}" tone="rose" />
+    </view>
+
+    <view
+      class="card meal-card"
+      wx:for="{{menuMeals}}"
+      wx:for-index="mealIndex"
+      wx:key="type"
+    >
+      <view class="card-head">
+        <view class="card-title">{{item.label}}</view>
+        <status-badge wx:if="{{!item.content && !item.photoUrls.length}}" text="暂未发布" tone="gray" />
+      </view>
+      <view wx:if="{{item.content}}" class="meal-content">{{item.content}}</view>
+      <view wx:elif="{{!item.photoUrls.length}}" class="muted small">老师暂未发布菜单</view>
+
+      <view wx:if="{{item.photoUrls.length}}" class="photo-grid">
+        <view
+          class="photo-cell"
+          wx:for="{{item.photoUrls}}"
+          wx:for-item="photoUrl"
+          wx:for-index="photoIndex"
+          wx:key="photoIndex"
+          data-meal="{{mealIndex}}"
+          data-photo="{{photoIndex}}"
+          bindtap="onPhotoTap"
+        >
+          <image src="{{photoUrl}}" mode="aspectFill" lazy-load />
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">生活记录</view>
+        <view class="muted small">{{date}}</view>
+      </view>
+
+      <block wx:if="{{record}}">
+        <view class="care-row" wx:for="{{menuMeals}}" wx:key="type">
+          <view class="care-label">{{item.label}}</view>
+          <status-badge
+            text="{{item.recordLabel || '未记录'}}"
+            tone="{{item.recordTone || 'gray'}}"
+          />
+        </view>
+        <view class="care-row">
+          <view class="care-label">喝水</view>
+          <view class="care-value">{{record.waterCups === null ? '未记录' : record.waterCups + ' 杯'}}</view>
+        </view>
+        <view class="care-row">
+          <view class="care-label">午睡</view>
+          <view class="care-value">
+            {{record.napStatusLabel || '未记录'}}
+            <text wx:if="{{record.napNote}}" class="muted small"> · {{record.napNote}}</text>
+          </view>
+        </view>
+        <view class="care-row">
+          <view class="care-label">如厕</view>
+          <view class="care-value">{{record.toiletCount === null ? '未记录' : record.toiletCount + ' 次'}}</view>
+        </view>
+        <view class="care-row">
+          <view class="care-label">情绪</view>
+          <status-badge text="{{record.moodLabel || '未记录'}}" tone="{{record.moodTone || 'gray'}}" />
+        </view>
+        <view wx:if="{{record.note}}" class="care-note">{{record.note}}</view>
+        <view class="care-footer muted small">
+          {{record.recordedByName ? record.recordedByName + " 老师登记" : "老师登记"}}
+        </view>
+      </block>
+
+      <empty-state
+        wx:else
+        title="老师暂未登记"
+        description="生活记录登记后会显示在这里。"
+      />
+    </view>
+
+    <view class="footer-hint">奇奥德 · 记录孩子每天的生活点滴</view>
+  </block>
+</view>

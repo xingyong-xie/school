@@ -42,6 +42,10 @@ Page({
     });
   },
 
+  openMeals() {
+    wx.navigateTo({ url: "/pages/meals/meals" });
+  },
+
   openSchedule() {
     wx.navigateTo({ url: "/pages/schedule/schedule" });
   },

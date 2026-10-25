@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "一日三餐",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "class-switcher": "/components/class-switcher/class-switcher",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

@@ -86,4 +86,10 @@ Page({
     const suffix = children.length ? "?childId=" + children[0].id : "";
     wx.navigateTo({ url: "/pages/diary/diary" + suffix });
   },
+
+  openCare() {
+    const children = (this.data.home && this.data.home.children) || [];
+    const suffix = children.length ? "?childId=" + children[0].id : "";
+    wx.navigateTo({ url: "/pages/care/care" + suffix });
+  },
 });

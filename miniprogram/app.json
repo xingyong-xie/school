@@ -8,7 +8,8 @@
     "pages/leave-create/leave-create",
     "pages/fees/fees",
     "pages/schedule/schedule",
-    "pages/diary/diary"
+    "pages/diary/diary",
+    "pages/care/care"
   ],
   "window": {
     "navigationBarBackgroundColor": "#123a30",

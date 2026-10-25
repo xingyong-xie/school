@@ -54,6 +54,33 @@ enum DiaryMood {
   NEEDS_ATTENTION
 }
 
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+enum MealIntakeStatus {
+  FINISHED
+  PARTIAL
+  NONE
+}
+
+enum NapStatus {
+  SLEPT
+  SLEPT_LATE
+  AWAKE
+}
+
+enum CareMood {
+  HAPPY
+  CALM
+  ACTIVE
+  TIRED
+  UNEASY
+}
+
 model User {
   id           Int      @id @default(autoincrement())
   username     String   @unique
@@ -71,6 +98,8 @@ model User {
   reviewedLeaves     LeaveRequest[] @relation("LeaveReviewer")
   recordedPayments   Payment[]      @relation("PaymentRecorder")
   diaryEntries       DiaryEntry[]   @relation("DiaryAuthor")
+  mealMenus          MealMenu[]     @relation("MealMenuUpdater")
+  careRecords        DailyCareRecord[] @relation("DailyCareRecorder")
 }
 
 model Teacher {
@@ -95,6 +124,7 @@ model SchoolClass {
   students     Student[]
   schedules    Schedule[]
   diaryEntries DiaryEntry[]
+  mealMenus    MealMenu[]
 }
 
 model Student {
@@ -118,6 +148,7 @@ model Student {
   leaves       LeaveRequest[]
   payments     Payment[]
   diaryEntries DiaryEntry[]
+  careRecords  DailyCareRecord[]
 
   @@index([classId])
   @@index([parentId])
@@ -235,4 +266,60 @@ model DiaryPhoto {
   createdAt DateTime   @default(now())
 
   @@index([entryId, sortOrder])
+}
+
+model MealMenu {
+  id          Int      @id @default(autoincrement())
+  classId     Int
+  class       SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  date        String
+  mealType    MealType
+  content     String?  @db.Text
+  updatedById Int?
+  updatedBy   User?    @relation("MealMenuUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  photos      MealMenuPhoto[]
+
+  @@unique([classId, date, mealType])
+  @@index([date])
+}
+
+model MealMenuPhoto {
+  id        Int      @id @default(autoincrement())
+  menuId    Int
+  menu      MealMenu @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  data      Bytes    @db.MediumBlob
+  mimeType  String
+  size      Int
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([menuId, sortOrder])
+}
+
+model DailyCareRecord {
+  id           Int              @id @default(autoincrement())
+  studentId    Int
+  student      Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  date         String
+  classId      Int?
+  breakfast    MealIntakeStatus?
+  lunch        MealIntakeStatus?
+  dinner       MealIntakeStatus?
+  snack        MealIntakeStatus?
+  waterCups    Int?
+  napStatus    NapStatus?
+  napNote      String?
+  toiletCount  Int?
+  mood         CareMood?
+  note         String?          @db.Text
+  recordedById Int?
+  recordedBy   User?            @relation("DailyCareRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @default(now()) @updatedAt
+
+  @@unique([studentId, date])
+  @@index([classId, date])
+  @@index([date])
 }
