@@ -9,6 +9,7 @@ import { DiaryForm } from "@/components/DiaryForm";
 import type { DiaryTargetType } from "@/components/DiaryTargetPicker";
 import { createDiary } from "@/actions/diaries";
 import { getIntParam, getParam, type SearchParams } from "@/lib/params";
+import { appPath } from "@/lib/base-path";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,7 @@ export default async function NewDiaryPage({
 }) {
   const user = await requireUser();
   if (user.role === "PARENT") {
-    redirect("/?error=" + encodeURIComponent("家长无权发布成长日记"));
+    redirect(appPath("/?error=" + encodeURIComponent("家长无权发布成长日记")));
   }
 
   const error = getParam(searchParams, "error");

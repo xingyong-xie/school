@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // 部署到子路径时设置 NEXT_PUBLIC_BASE_PATH（如 /school），本地开发不设置
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
+  // 避免依赖可选的原生图片优化器（sharp）
+  images: { unoptimized: true },
   reactStrictMode: true,
   experimental: {
     serverActions: {

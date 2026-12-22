@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Role } from "@prisma/client";
 import { ROLE_LABELS } from "@/lib/constants";
+import { BASE_PATH } from "@/lib/base-path";
 
 type NavItem = {
   href: string;
@@ -33,7 +34,11 @@ export function Sidebar({
   user: { name: string; role: Role };
   logoutAction: () => Promise<void>;
 }) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname =
+    BASE_PATH && rawPathname.startsWith(BASE_PATH)
+      ? rawPathname.slice(BASE_PATH.length) || "/"
+      : rawPathname;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);

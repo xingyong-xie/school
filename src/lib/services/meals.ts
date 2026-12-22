@@ -8,6 +8,7 @@ import type {
 } from "@prisma/client";
 import { ApiError } from "@/lib/api";
 import { signMediaToken, type SessionUser } from "@/lib/auth";
+import { appPath } from "@/lib/base-path";
 import {
   CARE_MOODS,
   MEAL_INTAKE_OPTIONS,
@@ -348,7 +349,7 @@ export async function addMealMenuPhoto(input: {
   return {
     id: result.id,
     sortOrder: result.sortOrder,
-    url: `/api/meal-photos/${result.id}?mt=${encodeURIComponent(mediaToken)}`,
+    url: appPath(`/api/meal-photos/${result.id}?mt=${encodeURIComponent(mediaToken)}`),
   };
 }
 

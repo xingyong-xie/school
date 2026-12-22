@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { Alert } from "@/components/Alert";
 import { loginAction } from "@/actions/auth";
 import { getParam, type SearchParams } from "@/lib/params";
+import { appPath } from "@/lib/base-path";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export default async function LoginPage({
   searchParams?: SearchParams;
 }) {
   const session = await getSession();
-  if (session) redirect("/");
+  if (session) redirect(appPath("/"));
 
   const error = getParam(searchParams, "error");
 

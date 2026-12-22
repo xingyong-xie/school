@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { clearSession, setSession, verifyPassword } from "@/lib/auth";
 import { str, withError } from "@/lib/forms";
+import { appPath } from "@/lib/base-path";
 
 export async function loginAction(formData: FormData): Promise<void> {
   const username = str(formData, "username");
@@ -19,10 +20,10 @@ export async function loginAction(formData: FormData): Promise<void> {
   }
 
   await setSession({ id: user.id, name: user.name, role: user.role });
-  redirect("/");
+  redirect(appPath("/"));
 }
 
 export async function logoutAction(): Promise<void> {
   await clearSession();
-  redirect("/login");
+  redirect(appPath("/login"));
 }

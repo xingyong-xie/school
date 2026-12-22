@@ -1,3 +1,5 @@
+import { appPath } from "./base-path";
+
 export function str(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "").trim();
 }
@@ -20,11 +22,13 @@ export function dateString(formData: FormData, key: string): string {
 
 /** 构造带回显错误信息的跳转地址。 */
 export function withError(path: string, message: string): string {
-  const separator = path.includes("?") ? "&" : "?";
-  return `${path}${separator}error=${encodeURIComponent(message)}`;
+  const target = appPath(path);
+  const separator = target.includes("?") ? "&" : "?";
+  return `${target}${separator}error=${encodeURIComponent(message)}`;
 }
 
 export function withSuccess(path: string, message: string): string {
-  const separator = path.includes("?") ? "&" : "?";
-  return `${path}${separator}success=${encodeURIComponent(message)}`;
+  const target = appPath(path);
+  const separator = target.includes("?") ? "&" : "?";
+  return `${target}${separator}success=${encodeURIComponent(message)}`;
 }

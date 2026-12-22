@@ -7,6 +7,7 @@ import type {
   NapStatus,
 } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import { appPath } from "@/lib/base-path";
 import {
   CARE_MOOD_LABELS,
   MEAL_INTAKE_LABELS,
@@ -94,7 +95,7 @@ export type CareView = {
 
 /** 图片地址：附带短时媒体令牌，供 Web <img> 与小程序 <image> 使用。 */
 export function menuMediaUrl(photoId: number, mediaToken: string): string {
-  return `/api/meal-photos/${photoId}?mt=${encodeURIComponent(mediaToken)}`;
+  return appPath(`/api/meal-photos/${photoId}?mt=${encodeURIComponent(mediaToken)}`);
 }
 
 export function menuView(menu: MenuViewInput, mediaToken: string): MenuView {

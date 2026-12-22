@@ -9,6 +9,7 @@ import { Alert } from "@/components/Alert";
 import { DiaryForm } from "@/components/DiaryForm";
 import { updateDiary } from "@/actions/diaries";
 import { getParam, type SearchParams } from "@/lib/params";
+import { appPath } from "@/lib/base-path";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export default async function EditDiaryPage({
 }) {
   const user = await requireUser();
   if (user.role === "PARENT") {
-    redirect("/?error=" + encodeURIComponent("家长无权编辑成长日记"));
+    redirect(appPath("/?error=" + encodeURIComponent("家长无权编辑成长日记")));
   }
 
   const id = Number(params.id);
@@ -53,7 +54,7 @@ export default async function EditDiaryPage({
   if (!entry) notFound();
 
   if (!(await canManageDiaryEntry(user, entry))) {
-    redirect("/diaries?error=" + encodeURIComponent("无权编辑该日记"));
+    redirect(appPath("/diaries?error=" + encodeURIComponent("无权编辑该日记")));
   }
 
   const targetLabel =

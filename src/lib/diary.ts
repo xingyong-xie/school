@@ -5,6 +5,7 @@ import {
   teacherCanAccessClass,
   teacherCanAccessStudent,
 } from "@/lib/guards";
+import { appPath } from "@/lib/base-path";
 
 export const MAX_PHOTOS = 6;
 export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
@@ -215,5 +216,5 @@ export async function canManageDiaryEntry(
 
 /** 图片地址：附带短时媒体令牌，供 Web <img> 与小程序 <image> 使用。 */
 export function diaryMediaUrl(photoId: number, mediaToken: string): string {
-  return `/api/diary-photos/${photoId}?mt=${encodeURIComponent(mediaToken)}`;
+  return appPath(`/api/diary-photos/${photoId}?mt=${encodeURIComponent(mediaToken)}`);
 }
