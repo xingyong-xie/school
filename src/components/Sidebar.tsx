@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Role } from "@prisma/client";
 import { ROLE_LABELS } from "@/lib/constants";
-import { BASE_PATH } from "@/lib/base-path";
+import { BASE_PATH, appPath } from "@/lib/base-path";
 
 type NavItem = {
   href: string;
@@ -47,7 +47,7 @@ export function Sidebar({
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-mark">
-          <Image src="/logo-mark.jpg" alt="" width={42} height={42} />
+          <Image src={appPath("/logo-mark.jpg")} alt="" width={42} height={42} />
         </div>
         <div>
           <div className="brand-name">奇奥德幼儿园</div>
