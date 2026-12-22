@@ -31,7 +31,6 @@ import {
   todayString,
 } from "@/lib/format";
 import { getParam, type SearchParams } from "@/lib/params";
-import { appPath } from "@/lib/base-path";
 
 export const dynamic = "force-dynamic";
 
@@ -79,13 +78,13 @@ export default async function StudentDetailPage({
   if (!student) notFound();
 
   if (user.role === "PARENT" && student.parentId !== user.id) {
-    redirect(appPath("/?error=" + encodeURIComponent("无权查看该幼儿档案")));
+    redirect("/?error=" + encodeURIComponent("无权查看该幼儿档案"));
   }
   if (
     user.role === "TEACHER" &&
     !(await teacherCanAccessStudent(user.id, student.id))
   ) {
-    redirect(appPath("/?error=" + encodeURIComponent("该幼儿不在你负责的班级中")));
+    redirect("/?error=" + encodeURIComponent("该幼儿不在你负责的班级中"));
   }
 
   const error = getParam(searchParams, "error");

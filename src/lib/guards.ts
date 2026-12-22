@@ -3,24 +3,23 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getSession, type SessionUser } from "@/lib/auth";
-import { appPath } from "@/lib/base-path";
 
 export async function requireUser(): Promise<SessionUser> {
   const user = await getSession();
-  if (!user) redirect(appPath("/login"));
+  if (!user) redirect("/login");
   return user;
 }
 
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireUser();
-  if (user.role !== "ADMIN") redirect(appPath("/?error=" + encodeURIComponent("无权访问该页面")));
+  if (user.role !== "ADMIN") redirect("/?error=" + encodeURIComponent("无权访问该页面"));
   return user;
 }
 
 export async function requireStaff(): Promise<SessionUser> {
   const user = await requireUser();
   if (user.role === "PARENT") {
-    redirect(appPath("/?error=" + encodeURIComponent("无权访问该页面")));
+    redirect("/?error=" + encodeURIComponent("无权访问该页面"));
   }
   return user;
 }
