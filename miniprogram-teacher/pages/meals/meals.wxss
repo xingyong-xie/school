@@ -100,7 +100,7 @@
 .chip--active {
   background: var(--brand-soft);
   color: var(--brand-dark);
-  border-color: rgba(46, 125, 104, 0.24);
+  border-color: rgba(138, 87, 48, 0.24);
   font-weight: 600;
 }
 
@@ -129,14 +129,14 @@
   padding: 0 18rpx;
   border: 1rpx solid var(--border);
   border-radius: 14rpx;
-  background: #fcfdfd;
+  background: #fefbf5;
   font-size: 25rpx;
 }
 
 .note-input {
   margin-top: 6rpx;
   height: 68rpx;
-  background: #fcfdfd;
+  background: #fefbf5;
   border: 1rpx solid var(--border);
   border-radius: 14rpx;
   padding: 0 20rpx;

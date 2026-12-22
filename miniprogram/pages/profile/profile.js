@@ -59,7 +59,7 @@ Page({
       title: "退出登录",
       content: "确定要退出当前家长账号吗？",
       confirmText: "退出",
-      confirmColor: "#c53030",
+      confirmColor: "#b34242",
       success: (res) => {
         if (!res.confirm) return;
         auth.clearAuth();

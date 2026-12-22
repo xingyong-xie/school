@@ -65,7 +65,7 @@ Page({
       title: "撤销请假",
       content: "确定撤销这条请假申请吗？",
       confirmText: "撤销",
-      confirmColor: "#c53030",
+      confirmColor: "#b34242",
       success: async (res) => {
         if (!res.confirm) return;
         try {

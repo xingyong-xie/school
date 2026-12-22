@@ -1,5 +1,5 @@
 .child-card {
-  background: #fbfdfc;
+  background: #fdf8f1;
   border: 1rpx solid var(--border);
   border-radius: 24rpx;
   padding: 24rpx;

@@ -175,7 +175,7 @@ Page({
       title: "移除照片",
       content: "确定移除这张菜单照片吗？",
       confirmText: "移除",
-      confirmColor: "#c53030",
+      confirmColor: "#b34242",
       success: async (res) => {
         if (!res.confirm) return;
         try {

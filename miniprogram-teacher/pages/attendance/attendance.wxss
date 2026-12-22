@@ -62,14 +62,14 @@
 .chip--active {
   background: var(--brand-soft);
   color: var(--brand-dark);
-  border-color: rgba(46, 125, 104, 0.24);
+  border-color: rgba(138, 87, 48, 0.24);
   font-weight: 600;
 }
 
 .note-input {
   margin-top: 18rpx;
   height: 72rpx;
-  background: #fcfdfd;
+  background: #fefbf5;
   border: 1rpx solid var(--border);
   border-radius: 16rpx;
   padding: 0 22rpx;
@@ -77,7 +77,7 @@
 }
 
 .note-placeholder {
-  color: #9aa8a3;
+  color: #a8967f;
 }
 
 .save-btn {

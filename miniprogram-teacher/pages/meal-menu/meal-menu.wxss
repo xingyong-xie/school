@@ -58,5 +58,5 @@
   border: 2rpx dashed var(--border);
   color: var(--brand);
   font-size: 52rpx;
-  background: #fcfdfd;
+  background: #fefbf5;
 }

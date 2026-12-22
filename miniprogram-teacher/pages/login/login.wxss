@@ -46,7 +46,7 @@
   background: var(--surface);
   border-radius: 32rpx;
   padding: 44rpx 40rpx 40rpx;
-  box-shadow: 0 24rpx 60rpx rgba(12, 43, 35, 0.16);
+  box-shadow: 0 24rpx 60rpx rgba(58, 35, 19, 0.16);
 }
 
 .login-title {
@@ -63,7 +63,7 @@
 }
 
 .input-placeholder {
-  color: #9aa8a3;
+  color: #a8967f;
 }
 
 .demo-hint {
@@ -77,5 +77,5 @@
   margin-top: 48rpx;
   text-align: center;
   font-size: 22rpx;
-  color: #9aa8a3;
+  color: #a8967f;
 }

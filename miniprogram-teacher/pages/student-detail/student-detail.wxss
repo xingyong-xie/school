@@ -9,7 +9,7 @@
   height: 112rpx;
   border-radius: 30rpx;
   background: var(--gold);
-  color: #3a2a05;
+  color: #3a2410;
   font-size: 48rpx;
   font-weight: 800;
   display: flex;
@@ -86,7 +86,7 @@
 }
 
 .list-arrow {
-  color: #b5c3be;
+  color: #c9b59c;
   font-size: 32rpx;
 }
 

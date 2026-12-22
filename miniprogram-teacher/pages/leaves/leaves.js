@@ -70,7 +70,7 @@ Page({
       editable: true,
       placeholderText: "审批备注（可选）",
       confirmText: approved ? "批准" : "驳回",
-      confirmColor: approved ? "#2e7d68" : "#c53030",
+      confirmColor: approved ? "#8a5730" : "#b34242",
       success: async (res) => {
         if (!res.confirm) return;
         wx.showLoading({ title: "处理中" });

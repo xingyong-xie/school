@@ -5,7 +5,7 @@
 
 .empty-icon {
   font-size: 56rpx;
-  color: #c3d2cc;
+  color: #d2c0aa;
   line-height: 1;
 }
 

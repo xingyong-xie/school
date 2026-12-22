@@ -24,7 +24,7 @@
   margin-top: 16rpx;
   padding: 14rpx 18rpx;
   border-radius: 16rpx;
-  background: #fcfdfd;
+  background: #fefbf5;
   border: 1rpx solid var(--border);
 }
 

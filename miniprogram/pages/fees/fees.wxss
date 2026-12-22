@@ -64,7 +64,7 @@
   display: flex;
   margin-top: 18rpx;
   padding: 18rpx 0;
-  background: #fbfdfc;
+  background: #fdf8f1;
   border-radius: 18rpx;
 }
 
