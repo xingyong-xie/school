@@ -131,10 +131,11 @@ export async function getSession(): Promise<SessionUser | null> {
 
 export async function setSession(user: SessionUser): Promise<void> {
   const { token } = signSession(user);
+  // 纯 HTTP 部署（未启用 HTTPS）时需设置 COOKIE_SECURE=false，否则浏览器不会回传会话 Cookie
   cookies().set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "false",
     path: "/",
     maxAge: SESSION_TTL_SECONDS,
   });
