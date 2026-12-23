@@ -1,5 +1,5 @@
 .input-placeholder {
-  color: #9aa8a3;
+  color: #a8967f;
 }
 
 .target-static {
@@ -33,7 +33,7 @@
   background: var(--surface);
   color: var(--brand-dark);
   font-weight: 600;
-  box-shadow: 0 2rpx 8rpx rgba(20, 40, 33, 0.08);
+  box-shadow: 0 2rpx 8rpx rgba(74, 46, 26, 0.08);
 }
 
 .student-picker {
@@ -43,7 +43,7 @@
   padding: 0 24rpx;
   border-radius: 18rpx;
   border: 1rpx solid var(--border);
-  background: #fcfdfd;
+  background: #fefbf5;
   font-size: 28rpx;
 }
 
@@ -104,7 +104,7 @@
   align-items: center;
   justify-content: center;
   border: 2rpx dashed var(--border);
-  background: #fcfdfd;
+  background: #fefbf5;
 }
 
 .photo-add-icon {

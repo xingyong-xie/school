@@ -32,6 +32,14 @@ module.exports = {
         encodeURIComponent(month || ""),
     );
   },
+  careRecord(id, date) {
+    return get(
+      "/miniapp/children/" +
+        id +
+        "/care?date=" +
+        encodeURIComponent(date || ""),
+    );
+  },
   leaves(status) {
     return get("/miniapp/leaves?status=" + encodeURIComponent(status || "ALL"));
   },

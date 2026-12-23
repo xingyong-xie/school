@@ -9,20 +9,22 @@
     "pages/student-detail/student-detail",
     "pages/diary-list/diary-list",
     "pages/diary-edit/diary-edit",
+    "pages/meals/meals",
+    "pages/meal-menu/meal-menu",
     "pages/schedule/schedule",
     "pages/fees/fees"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#123a30",
+    "navigationBarBackgroundColor": "#4a2e1a",
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "奇奥德 · 教师端",
-    "backgroundColor": "#f4f7f5",
+    "backgroundColor": "#faf5ec",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#6b7c76",
-    "selectedColor": "#2e7d68",
-    "backgroundColor": "#ffffff",
+    "color": "#7d6a57",
+    "selectedColor": "#8a5730",
+    "backgroundColor": "#fffdf9",
     "borderStyle": "white",
     "list": [
       {

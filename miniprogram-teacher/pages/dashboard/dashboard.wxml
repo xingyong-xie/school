@@ -65,6 +65,10 @@
         <view class="quick-icon">✿</view>
         <view class="quick-text">成长日记</view>
       </view>
+      <view class="quick-item" bindtap="goMeals">
+        <view class="quick-icon">▣</view>
+        <view class="quick-text">一日三餐</view>
+      </view>
       <view class="quick-item" bindtap="goSchedule">
         <view class="quick-icon">▦</view>
         <view class="quick-text">课程表</view>

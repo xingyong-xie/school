@@ -149,7 +149,7 @@ Page({
       title: "删除日记",
       content: "删除后无法恢复，确定删除这篇成长日记吗？",
       confirmText: "删除",
-      confirmColor: "#c53030",
+      confirmColor: "#b34242",
       success: async (res) => {
         if (!res.confirm) return;
         wx.showLoading({ title: "删除中" });

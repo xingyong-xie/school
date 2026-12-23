@@ -23,6 +23,11 @@
       <view class="menu-label">班级课程表</view>
       <view class="menu-arrow">›</view>
     </view>
+    <view class="menu-row" bindtap="openCare">
+      <view class="menu-icon">▣</view>
+      <view class="menu-label">一日三餐</view>
+      <view class="menu-arrow">›</view>
+    </view>
     <view class="menu-row" bindtap="onAbout">
       <view class="menu-icon">ⓘ</view>
       <view class="menu-label">关于小程序</view>

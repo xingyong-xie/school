@@ -37,7 +37,7 @@ export function DiaryPhotoPicker({
     }
 
     if (files.length > remaining) {
-      setError(`每篇日记最多 ${maxTotal} 张照片，本次还能添加 ${remaining} 张`);
+      setError(`最多 ${maxTotal} 张照片，本次还能添加 ${remaining} 张`);
       input.value = "";
       setHint("");
       return;

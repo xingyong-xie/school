@@ -24,6 +24,9 @@ function addDays(base, days) {
 }
 
 async function main() {
+  await prisma.mealMenuPhoto.deleteMany();
+  await prisma.mealMenu.deleteMany();
+  await prisma.dailyCareRecord.deleteMany();
   await prisma.diaryPhoto.deleteMany();
   await prisma.diaryEntry.deleteMany();
   await prisma.payment.deleteMany();
@@ -222,6 +225,92 @@ async function main() {
     }
   }
 
+  // 每日三餐菜单与幼儿生活记录（最近 3 天菜单，最近 2 天记录，今天留空便于演示登记）
+  const menuTemplates = [
+    {
+      BREAKFAST: "小米粥、鸡蛋饼、温牛奶",
+      LUNCH: "米饭、番茄炒蛋、清炒时蔬、排骨汤",
+      DINNER: "南瓜粥、鲜肉小笼包、时令水果",
+      SNACK: "酸奶、动物饼干",
+    },
+    {
+      BREAKFAST: "燕麦牛奶、全麦面包、水煮蛋",
+      LUNCH: "糙米饭、土豆炖牛肉、蒜蓉西兰花、紫菜蛋花汤",
+      DINNER: "蔬菜面、蒸南瓜、苹果",
+      SNACK: "香蕉、小蛋糕",
+    },
+    {
+      BREAKFAST: "青菜瘦肉粥、葱香花卷、豆浆",
+      LUNCH: "米饭、清蒸鱼、香菇油菜、冬瓜丸子汤",
+      DINNER: "杂粮粥、三鲜水饺、时令水果",
+      SNACK: "原味酸奶、核桃酥",
+    },
+  ];
+  const menuDates = attendanceDates.slice(0, 3);
+  const demoPhoto = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  let demoMenu = null;
+
+  for (let c = 0; c < classes.length; c += 1) {
+    for (let d = 0; d < menuDates.length; d += 1) {
+      const meals = menuTemplates[(c + d) % menuTemplates.length];
+      for (const mealType of ["BREAKFAST", "LUNCH", "DINNER", "SNACK"]) {
+        // 留一个空餐次，覆盖“暂未发布”的展示场景。
+        if (c === 1 && d === 1 && mealType === "SNACK") continue;
+        const menu = await prisma.mealMenu.create({
+          data: {
+            classId: classes[c].id,
+            date: menuDates[d],
+            mealType,
+            content: meals[mealType],
+            updatedById: teacherAccounts[c].id,
+          },
+        });
+        if (c === 0 && d === 0 && mealType === "LUNCH") demoMenu = menu;
+      }
+    }
+  }
+
+  if (demoMenu) {
+    await prisma.mealMenuPhoto.create({
+      data: {
+        menuId: demoMenu.id,
+        data: demoPhoto,
+        mimeType: "image/png",
+        size: demoPhoto.length,
+      },
+    });
+  }
+
+  const careDates = attendanceDates.slice(1, 3);
+  const careRows = [];
+  for (let s = 0; s < students.length; s += 1) {
+    const classIndex = studentSpecs[s][4];
+    for (let d = 0; d < careDates.length; d += 1) {
+      const patternIndex = (s + d) % 5;
+      careRows.push({
+        studentId: students[s].id,
+        date: careDates[d],
+        classId: classes[classIndex].id,
+        breakfast: patternIndex === 4 ? "PARTIAL" : "FINISHED",
+        lunch:
+          patternIndex === 3 ? "NONE" : patternIndex === 4 ? "PARTIAL" : "FINISHED",
+        dinner: patternIndex === 2 ? "PARTIAL" : "FINISHED",
+        snack: patternIndex === 1 ? "NONE" : "FINISHED",
+        waterCups: 3 + ((s + d) % 4),
+        napStatus: ["SLEPT", "SLEPT", "SLEPT_LATE", "AWAKE", "SLEPT"][patternIndex],
+        napNote: patternIndex === 3 ? "入睡较晚，需要老师安抚" : null,
+        toiletCount: 1 + ((s + d) % 3),
+        mood: ["HAPPY", "CALM", "ACTIVE", "TIRED", "UNEASY"][patternIndex],
+        note: patternIndex === 4 ? "今天情绪有点低落，已与家长沟通。" : null,
+        recordedById: teacherAccounts[classIndex].id,
+      });
+    }
+  }
+  await prisma.dailyCareRecord.createMany({ data: careRows });
+
   const subjects = [
     ["语言表达", "户外活动", "区域游戏", "绘本阅读"],
     ["趣味数学", "音乐律动", "创意手工", "分享会"],
@@ -271,7 +360,7 @@ async function main() {
         term: "2026 秋季学期",
         amountCents: 150000,
         dueDate: "2026-09-10",
-        description: "含每日两餐两点。",
+        description: "含每日三餐两点。",
       },
     }),
     prisma.feeItem.create({

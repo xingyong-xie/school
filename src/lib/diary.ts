@@ -5,6 +5,7 @@ import {
   teacherCanAccessClass,
   teacherCanAccessStudent,
 } from "@/lib/guards";
+import { appPath } from "@/lib/base-path";
 
 export const MAX_PHOTOS = 6;
 export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
@@ -54,13 +55,16 @@ function sniffImageType(buffer: Buffer): string | null {
 /** 读取表单中的 photos 文件并校验数量、大小与类型。 */
 export async function readPhotoInputs(
   formData: FormData,
+  options: { maxPhotos?: number; maxTotalBytes?: number } = {},
 ): Promise<{ ok: true; photos: PhotoInput[] } | { ok: false; error: string }> {
+  const maxPhotos = options.maxPhotos ?? MAX_PHOTOS;
+  const maxTotalBytes = options.maxTotalBytes ?? MAX_TOTAL_PHOTO_BYTES;
   const files = formData
     .getAll("photos")
     .filter((value): value is File => value instanceof File && value.size > 0);
 
-  if (files.length > MAX_PHOTOS) {
-    return { ok: false, error: `一次最多上传 ${MAX_PHOTOS} 张照片` };
+  if (files.length > maxPhotos) {
+    return { ok: false, error: `一次最多上传 ${maxPhotos} 张照片` };
   }
 
   const photos: PhotoInput[] = [];
@@ -73,8 +77,11 @@ export async function readPhotoInputs(
 
     const data = Buffer.from(await file.arrayBuffer());
     totalBytes += data.length;
-    if (totalBytes > MAX_TOTAL_PHOTO_BYTES) {
-      return { ok: false, error: "照片总大小不能超过 8MB，请压缩后重试" };
+    if (totalBytes > maxTotalBytes) {
+      return {
+        ok: false,
+        error: `照片总大小不能超过 ${Math.round(maxTotalBytes / 1024 / 1024)}MB，请压缩后重试`,
+      };
     }
 
     const declared = ALLOWED_IMAGE_TYPES.find((type) => type === file.type);
@@ -209,5 +216,5 @@ export async function canManageDiaryEntry(
 
 /** 图片地址：附带短时媒体令牌，供 Web <img> 与小程序 <image> 使用。 */
 export function diaryMediaUrl(photoId: number, mediaToken: string): string {
-  return `/api/diary-photos/${photoId}?mt=${encodeURIComponent(mediaToken)}`;
+  return appPath(`/api/diary-photos/${photoId}?mt=${encodeURIComponent(mediaToken)}`);
 }

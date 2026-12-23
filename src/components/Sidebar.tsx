@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Role } from "@prisma/client";
 import { ROLE_LABELS } from "@/lib/constants";
+import { BASE_PATH, appPath } from "@/lib/base-path";
 
 type NavItem = {
   href: string;
@@ -22,6 +23,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/leaves", label: "请假管理", icon: "◷", roles: ["ADMIN", "TEACHER", "PARENT"] },
   { href: "/schedule", label: "班级课程表", icon: "▦", roles: ["ADMIN", "TEACHER", "PARENT"] },
   { href: "/diaries", label: "成长日记", icon: "✿", roles: ["ADMIN", "TEACHER", "PARENT"] },
+  { href: "/meals", label: "一日三餐", icon: "▣", roles: ["ADMIN", "TEACHER", "PARENT"] },
   { href: "/fees", label: "收费管理", icon: "¥", roles: ["ADMIN", "TEACHER", "PARENT"] },
 ];
 
@@ -32,7 +34,11 @@ export function Sidebar({
   user: { name: string; role: Role };
   logoutAction: () => Promise<void>;
 }) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname =
+    BASE_PATH && rawPathname.startsWith(BASE_PATH)
+      ? rawPathname.slice(BASE_PATH.length) || "/"
+      : rawPathname;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -41,7 +47,7 @@ export function Sidebar({
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-mark">
-          <Image src="/logo-mark.jpg" alt="" width={42} height={42} />
+          <Image src={appPath("/logo-mark.jpg")} alt="" width={42} height={42} />
         </div>
         <div>
           <div className="brand-name">奇奥德幼儿园</div>

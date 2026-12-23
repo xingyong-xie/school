@@ -68,4 +68,19 @@ module.exports = {
   fees(classId) {
     return get("/teacher/fees" + query({ classId }));
   },
+  mealDay(classId, date) {
+    return get("/teacher/meals" + query({ classId, date }));
+  },
+  saveMealMenu(payload) {
+    return post("/teacher/meals/menu", payload);
+  },
+  addMealMenuPhoto(payload) {
+    return post("/teacher/meals/menu/photos", payload);
+  },
+  removeMealMenuPhoto(photoId) {
+    return del("/teacher/meals/menu/photos/" + photoId);
+  },
+  saveCare(classId, date, rows) {
+    return post("/teacher/meals/care", { classId, date, rows });
+  },
 };

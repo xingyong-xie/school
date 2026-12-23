@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { Alert } from "@/components/Alert";
 import { loginAction } from "@/actions/auth";
 import { getParam, type SearchParams } from "@/lib/params";
+import { appPath } from "@/lib/base-path";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export default async function LoginPage({
       <section className="login-hero">
         <div className="login-brand">
           <div className="brand-mark large">
-            <Image src="/logo-mark.jpg" alt="奇奥德幼儿园" width={54} height={54} priority />
+            <Image src={appPath("/logo-mark.jpg")} alt="奇奥德幼儿园" width={54} height={54} priority />
           </div>
           <div>
             <div className="login-brand-name">奇奥德幼儿园</div>

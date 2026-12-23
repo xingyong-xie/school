@@ -43,7 +43,7 @@
 }
 
 .roster-arrow {
-  color: #b5c3be;
+  color: #c9b59c;
   font-size: 32rpx;
   line-height: 1;
 }

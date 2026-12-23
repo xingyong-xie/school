@@ -15,7 +15,7 @@
   border-radius: 24rpx;
   padding: 22rpx 0 20rpx;
   text-align: center;
-  box-shadow: 0 2rpx 8rpx rgba(20, 40, 33, 0.03);
+  box-shadow: 0 2rpx 8rpx rgba(74, 46, 26, 0.03);
 }
 
 .quick-icon {

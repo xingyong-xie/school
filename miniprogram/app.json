@@ -8,19 +8,20 @@
     "pages/leave-create/leave-create",
     "pages/fees/fees",
     "pages/schedule/schedule",
-    "pages/diary/diary"
+    "pages/diary/diary",
+    "pages/care/care"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#123a30",
+    "navigationBarBackgroundColor": "#4a2e1a",
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "奇奥德",
-    "backgroundColor": "#f4f7f5",
+    "backgroundColor": "#faf5ec",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#6b7c76",
-    "selectedColor": "#2e7d68",
-    "backgroundColor": "#ffffff",
+    "color": "#7d6a57",
+    "selectedColor": "#8a5730",
+    "backgroundColor": "#fffdf9",
     "borderStyle": "white",
     "list": [
       {

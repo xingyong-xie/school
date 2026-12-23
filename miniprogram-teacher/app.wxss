@@ -24,7 +24,7 @@ page {
   border-radius: 28rpx;
   padding: 30rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 2rpx 8rpx rgba(20, 40, 33, 0.03), 0 16rpx 40rpx rgba(20, 40, 33, 0.04);
+  box-shadow: 0 2rpx 8rpx rgba(74, 46, 26, 0.03), 0 16rpx 40rpx rgba(74, 46, 26, 0.04);
 }
 
 .card-head {
@@ -118,16 +118,16 @@ page {
 .btn-primary {
   background: var(--brand);
   color: #ffffff;
-  box-shadow: 0 6rpx 20rpx rgba(46, 125, 104, 0.22);
+  box-shadow: 0 6rpx 20rpx rgba(138, 87, 48, 0.22);
 }
 
 .btn-primary[disabled] {
-  background: #9fc6ba;
+  background: #c9ab8c;
   color: #ffffff;
 }
 
 .btn-secondary {
-  background: #ffffff;
+  background: var(--surface);
   border-color: var(--border);
   color: var(--text);
 }
@@ -164,7 +164,7 @@ page {
 .picker-value {
   width: 100%;
   box-sizing: border-box;
-  background: #fcfdfd;
+  background: #fefbf5;
   border: 1rpx solid var(--border);
   border-radius: 18rpx;
   padding: 0 24rpx;
@@ -185,7 +185,7 @@ page {
 }
 
 .picker-value--placeholder {
-  color: #9aa8a3;
+  color: #a8967f;
 }
 
 .form-error {
@@ -258,7 +258,7 @@ page {
   justify-content: center;
   font-size: 30rpx;
   font-weight: 600;
-  box-shadow: 0 12rpx 30rpx rgba(46, 125, 104, 0.28);
+  box-shadow: 0 12rpx 30rpx rgba(138, 87, 48, 0.28);
   z-index: 20;
 }
 
@@ -333,12 +333,14 @@ button.fab::after {
 
 /* 概览横幅 */
 .hero {
-  background: linear-gradient(145deg, var(--sidebar) 0%, var(--brand-dark) 100%);
+  background:
+    linear-gradient(135deg, rgba(240, 164, 166, 0.18) 0%, rgba(240, 164, 166, 0) 46%),
+    linear-gradient(145deg, var(--sidebar) 0%, var(--brand-dark) 100%);
   border-radius: 32rpx;
   padding: 38rpx 36rpx 34rpx;
   color: #ffffff;
   margin-bottom: 26rpx;
-  box-shadow: 0 18rpx 40rpx rgba(12, 43, 35, 0.18);
+  box-shadow: 0 18rpx 40rpx rgba(58, 35, 19, 0.18);
 }
 
 .hero-greet {

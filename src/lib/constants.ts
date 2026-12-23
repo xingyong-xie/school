@@ -1,9 +1,13 @@
 import type {
   AttendanceStatus,
+  CareMood,
   DiaryMood,
   Gender,
   LeaveStatus,
   LeaveType,
+  MealIntakeStatus,
+  MealType,
+  NapStatus,
   Role,
   StudentStatus,
 } from "@prisma/client";
@@ -69,6 +73,56 @@ export const DIARY_MOODS: DiaryMood[] = [
   "NEEDS_ATTENTION",
 ];
 
+export const MEAL_TYPE_LABELS: Record<MealType, string> = {
+  BREAKFAST: "早餐",
+  LUNCH: "午餐",
+  DINNER: "晚餐",
+  SNACK: "点心",
+};
+
+export const MEAL_TYPES: MealType[] = [
+  "BREAKFAST",
+  "LUNCH",
+  "DINNER",
+  "SNACK",
+];
+
+export const MEAL_INTAKE_LABELS: Record<MealIntakeStatus, string> = {
+  FINISHED: "全部吃完",
+  PARTIAL: "吃了部分",
+  NONE: "未吃",
+};
+
+export const MEAL_INTAKE_OPTIONS: MealIntakeStatus[] = [
+  "FINISHED",
+  "PARTIAL",
+  "NONE",
+];
+
+export const NAP_STATUS_LABELS: Record<NapStatus, string> = {
+  SLEPT: "已入睡",
+  SLEPT_LATE: "入睡较晚",
+  AWAKE: "未入睡",
+};
+
+export const NAP_STATUSES: NapStatus[] = ["SLEPT", "SLEPT_LATE", "AWAKE"];
+
+export const CARE_MOOD_LABELS: Record<CareMood, string> = {
+  HAPPY: "开心",
+  CALM: "平静",
+  ACTIVE: "活跃",
+  TIRED: "疲惫",
+  UNEASY: "情绪不稳",
+};
+
+export const CARE_MOODS: CareMood[] = [
+  "HAPPY",
+  "CALM",
+  "ACTIVE",
+  "TIRED",
+  "UNEASY",
+];
+
 export const PAYMENT_METHOD_LABELS: Record<string, string> = {
   TRANSFER: "银行转账",
   CASH: "现金",
@@ -95,10 +149,15 @@ export function categoryTone(value: string): string {
     case "FOCUSED":
     case "ENERGETIC":
     case "CALM":
+    case "FINISHED":
+    case "SLEPT":
       return "green";
     case "LATE":
     case "PENDING":
     case "NEEDS_ATTENTION":
+    case "PARTIAL":
+    case "SLEPT_LATE":
+    case "TIRED":
       return "amber";
     case "SICK":
     case "PERSONAL":
@@ -107,6 +166,9 @@ export function categoryTone(value: string): string {
     case "ABSENT":
     case "REJECTED":
     case "LEFT":
+    case "NONE":
+    case "AWAKE":
+    case "UNEASY":
       return "red";
     default:
       return "gray";

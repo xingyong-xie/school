@@ -1,0 +1,148 @@
+.date-pill {
+  background: var(--gray-soft);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 8rpx 20rpx;
+}
+
+.summary-text {
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.menu-summary {
+  padding-bottom: 10rpx;
+}
+
+.menu-line {
+  display: flex;
+  gap: 18rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.menu-line:last-child {
+  border-bottom: none;
+}
+
+.menu-line-label {
+  width: 82rpx;
+  flex: none;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.menu-line-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.student-card {
+  padding: 26rpx 28rpx;
+}
+
+.student-head {
+  margin-bottom: 8rpx;
+}
+
+.student-name {
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.student-sub {
+  margin-top: 4rpx;
+  font-size: 23rpx;
+  color: var(--muted);
+}
+
+.meal-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 14rpx 0;
+}
+
+.meal-line-label {
+  width: 82rpx;
+  flex: none;
+  padding-top: 10rpx;
+  font-size: 25rpx;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.chip {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--gray-soft);
+  color: var(--muted);
+  font-size: 24rpx;
+  border: 1rpx solid transparent;
+}
+
+.chip--active {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  border-color: rgba(138, 87, 48, 0.24);
+  font-weight: 600;
+}
+
+.field-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 6rpx 0;
+}
+
+.mini-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.mini-label {
+  font-size: 25rpx;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mini-input {
+  flex: 1;
+  height: 64rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid var(--border);
+  border-radius: 14rpx;
+  background: #fefbf5;
+  font-size: 25rpx;
+}
+
+.note-input {
+  margin-top: 6rpx;
+  height: 68rpx;
+  background: #fefbf5;
+  border: 1rpx solid var(--border);
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  font-size: 25rpx;
+}
+
+.save-btn {
+  margin-top: 8rpx;
+}
